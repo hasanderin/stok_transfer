@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_stock_consolidate_wizard" model="ir.actions.act_window">
+    <field name="name">Consolidate to Çavuşoğlu</field>
+    <field name="res_model">stock.consolidate.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+
+  <menuitem id="menu_stock_consolidate_root"
+            name="Consolidate to Çavuşoğlu"
+            parent="stock.menu_stock_warehouse_mgmt"
+            action="action_stock_consolidate_wizard"
+            sequence="95"/>
+
+  <record id="view_stock_consolidate_wizard_form" model="ir.ui.view">
+    <field name="name">stock.consolidate.wizard.form</field>
+    <field name="model">stock.consolidate.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Consolidate to Çavuşoğlu">
+        <group>
+          <field name="source_location_ids" widget="many2many_tags" options="{'no_create': True}"/>
+          <field name="target_location_id" options="{'no_create': True}"/>
+        </group>
+        <footer>
+          <button string="Cancel" class="btn-secondary" special="cancel"/>
+          <button string="Run Consolidation" type="object" name="action_consolidate" class="btn-primary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>
